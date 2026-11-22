@@ -1,0 +1,24 @@
+volve:
+  WOBA: wob_kN
+  WOB: wob_kN
+  RPMA: rpm
+  RPM: rpm
+  TQA: tob_kNm
+  TORQA: tob_kNm
+  ROPA: rop_mh
+  ROP: rop_mh
+  DEA: depth_m
+  DBTM: depth_m
+  HWIF: flow_l_s
+datadrill:
+  Depth (m): depth_m
+  Hole Depth (m): depth_m
+  Wob (kN): wob_kN
+  Weight on Bit (kN): wob_kN
+  Rotary Speed (rpm): rpm
+  RPM: rpm
+  Torque (kN*m): tob_kNm
+  Torque (kNm): tob_kNm
+  Rate of Penetration (m/h): rop_mh
+  ROP (m/h): rop_mh
+  Bit Diameter (m): db_m

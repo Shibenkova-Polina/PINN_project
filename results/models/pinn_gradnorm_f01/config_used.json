@@ -1,0 +1,72 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "paths": {
+    "results_root": "results"
+  },
+  "data": {
+    "processed_file": "data/processed/synthetic_drilling.csv",
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "outlier_sigma": 3.0,
+    "use_ratios": true,
+    "use_rolling": true,
+    "rolling_window": 5,
+    "features": [
+      "wob_kN",
+      "rpm",
+      "tob_kNm",
+      "db_m",
+      "s_MPa",
+      "wob_per_rpm",
+      "tob_per_wob",
+      "wob_kN_rmean",
+      "rpm_rmean",
+      "tob_kNm_rmean"
+    ]
+  },
+  "model": {
+    "use_physics": true,
+    "hidden_dim": 64,
+    "num_blocks": 3,
+    "dropout": 0.0,
+    "se_reduction": 8
+  },
+  "training": {
+    "epochs": 200,
+    "batch_size": 128,
+    "lr": 0.001,
+    "lr_patience": 15,
+    "early_stopping_patience": 30,
+    "grad_clip": 1.0
+  },
+  "physics": {
+    "wear_factor": 1.0,
+    "gamma": 0.5,
+    "alpha": 0.8,
+    "eps_rop": 1e-06
+  },
+  "weighting": {
+    "mode": "gradnorm",
+    "alpha": 0.5,
+    "interval": 10,
+    "init_weights": [
+      0.3333,
+      0.3333,
+      0.3334
+    ]
+  },
+  "experiments": {
+    "noise_levels": [
+      5,
+      10,
+      15,
+      20
+    ],
+    "train_fractions": [
+      0.5,
+      0.1,
+      0.05
+    ]
+  }
+}
