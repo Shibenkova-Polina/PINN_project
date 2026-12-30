@@ -10,6 +10,22 @@ volve:
   DEA: depth_m
   DBTM: depth_m
   HWIF: flow_l_s
+  "Corrected Surface Weight on Bit kkgf": wob_kN
+  "Weight on Bit kkgf": wob_kN
+  "Averaged WOB kkgf": wob_kN
+  "Average Rotary Speed rpm": rpm
+  "Averaged RPM rpm": rpm
+  "Average Surface Torque kN.m": tob_kNm
+  "Averaged TRQ kN.m": tob_kNm
+  "Rate of Penetration m/h": rop_mh
+  "Rate of penetration m/h": rop_mh
+  "Rate of Penetration (5ft avg) m/h": rop_mh
+  "Measured Depth m": depth_m
+  "Bit Depth m": depth_m
+  "Hole depth (MD) m": depth_m
+  "Mud Flow In L/min": flow_l_s
+  "Flow Pumps L/min": flow_l_s
+
 datadrill:
   Depth (m): depth_m
   Hole Depth (m): depth_m

@@ -5,7 +5,7 @@ paths:
   results_root: results
 
 data:
-  processed_file: data/processed/synthetic_drilling.csv
+  processed_file: data/processed/volve.csv
   train_ratio: 0.7
   val_ratio: 0.15
   outlier_sigma: 3.0
@@ -26,17 +26,18 @@ data:
 
 model:
   use_physics: true
-  hidden_dim: 64
-  num_blocks: 3
-  dropout: 0.0
+  use_apg: true
+  hidden_dim: 128
+  num_blocks: 4
+  dropout: 0.1
   se_reduction: 8
 
 training:
-  epochs: 200
-  batch_size: 128
+  epochs: 300
+  batch_size: 256
   lr: 0.001
-  lr_patience: 15
-  early_stopping_patience: 30
+  lr_patience: 20
+  early_stopping_patience: 40
   grad_clip: 1.0
 
 physics:
@@ -49,7 +50,7 @@ weighting:
   mode: gradnorm
   alpha: 0.5
   interval: 10
-  init_weights: [0.3333, 0.3333, 0.3334]
+  init_weights: [0.7, 0.15, 0.15]
 
 experiments:
   noise_levels: [5, 10, 15, 20]

@@ -10,6 +10,8 @@ import argparse
 import copy
 import os
 import sys
+import tempfile
+import time
 
 import numpy as np
 import torch
@@ -22,6 +24,25 @@ import evaluate as ev
 from data_loader import prepare_datasets, subset_train_dataset
 from model import LOSS_ORDER, PINN, GradNormWeighting
 from utils import HistoryLogger, get_device, regression_metrics, save_json, set_seed, setup_logger
+
+
+def safe_torch_save(obj, path, max_retries=3, retry_delay=0.5):
+    """Save with retry on Windows file lock errors."""
+    for attempt in range(max_retries):
+        try:
+            tmp = path + f".tmp.{os.getpid()}"
+            torch.save(obj, tmp)
+            os.replace(tmp, path)
+            return
+        except (RuntimeError, OSError, PermissionError) as e:
+            if attempt == max_retries - 1:
+                raise
+            if os.path.exists(tmp):
+                try:
+                    os.remove(tmp)
+                except Exception:
+                    pass
+            time.sleep(retry_delay)
 
 HISTORY_FIELDS = ["epoch", "train_loss", "val_loss", "val_l_data", "val_l_mse",
                   "val_l_soares", "val_rmse", "val_r2", "lr",
@@ -99,7 +120,8 @@ def train_model(cfg: dict, run_name: str, fraction: float = 1.0,
                  hidden_dim=mcfg["hidden_dim"], num_blocks=mcfg["num_blocks"],
                  dropout=mcfg.get("dropout", 0.0), se_reduction=mcfg.get("se_reduction", 8),
                  mse_mean=st["mse_mean"], mse_std=st["mse_std"],
-                 soares_mean=st["soares_mean"], soares_std=st["soares_std"]).to(device)
+                 soares_mean=st["soares_mean"], soares_std=st["soares_std"],
+                 use_apg=mcfg.get("use_apg", True)).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=tcfg["lr"])
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
         optimizer, factor=0.5, patience=tcfg.get("lr_patience", 15))
@@ -176,11 +198,11 @@ def train_model(cfg: dict, run_name: str, fraction: float = 1.0,
         improved = val["total"] < best_val - 1e-6
         if improved:
             best_val, bad_epochs = val["total"], 0
-            torch.save({"model": model.state_dict(), "epoch": epoch,
+            safe_torch_save({"model": model.state_dict(), "epoch": epoch,
                         "best_val": best_val}, os.path.join(rdir, "best.pt"))
         else:
             bad_epochs += 1
-        torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
+        safe_torch_save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
                     "scheduler": scheduler.state_dict(), "lambdas": weighting.lambdas,
                     "epoch": epoch, "best_val": best_val, "bad_epochs": bad_epochs,
                     "global_step": global_step}, ckpt_path)

@@ -76,7 +76,8 @@ def split_temporal(df: pd.DataFrame, train_ratio: float = 0.7,
 
 class DrillingDataset(Dataset):
     def __init__(self, df: pd.DataFrame, features, x_mean, x_std,
-                 y_mean, y_std, mse_mean, mse_std, soares_mean, soares_std):
+                 y_mean, y_std, mse_mean, mse_std, soares_mean, soares_std,
+                 compute_physics_targets: bool = True):
         x = df[features].to_numpy(dtype=np.float32)
         x = (x - x_mean) / x_std
         self.x = torch.tensor(x, dtype=torch.float32)
@@ -89,10 +90,15 @@ class DrillingDataset(Dataset):
         self.db = torch.tensor(df["db_m"].to_numpy(dtype=np.float32))
         self.s = torch.tensor(df["s_MPa"].to_numpy(dtype=np.float32)) \
             if "s_MPa" in df.columns else None
-        self.mse_ref_norm = torch.tensor(
-            ((df["mse_ref"].to_numpy() - mse_mean) / mse_std).astype(np.float32))
-        self.soares_norm = torch.tensor(
-            ((df["rop_soares"].to_numpy() - soares_mean) / soares_std).astype(np.float32))
+        self.compute_physics_targets = compute_physics_targets
+        if compute_physics_targets:
+            self.mse_ref_norm = torch.tensor(
+                ((df["mse_ref"].to_numpy() - mse_mean) / mse_std).astype(np.float32))
+            self.soares_norm = torch.tensor(
+                ((df["rop_soares"].to_numpy() - soares_mean) / soares_std).astype(np.float32))
+        else:
+            self.mse_ref_norm = torch.zeros(len(df), dtype=torch.float32)
+            self.soares_norm = torch.zeros(len(df), dtype=torch.float32)
 
     def __len__(self):
         return len(self.x)
@@ -184,9 +190,10 @@ def prepare_datasets(cfg: dict):
                  mse_mean=mse_mean, mse_std=mse_std,
                  soares_mean=soares_mean, soares_std=soares_std)
 
-    def make_dataset(part):
+    def make_dataset(part, compute_physics=True):
         return DrillingDataset(part, features, x_mean, x_std, y_mean, y_std,
-                               mse_mean, mse_std, soares_mean, soares_std)
+                               mse_mean, mse_std, soares_mean, soares_std,
+                               compute_physics_targets=compute_physics)
 
     train_ds, val_ds, test_ds = make_dataset(train_df), make_dataset(val_df), make_dataset(test_df)
 
