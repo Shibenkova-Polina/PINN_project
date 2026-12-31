@@ -19,4 +19,6 @@ BIB = {
  "efron1993": "Efron B., Tibshirani R.J. An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.",
  "holm1979": "Holm S. A simple sequentially rejective multiple test procedure // Scandinavian Journal of Statistics. 1979. Vol. 6, No. 2. P. 65–70.",
  "vovk2005": "Vovk V., Gammerman A., Shafer G. Algorithmic Learning in a Random World. New York: Springer, 2005.",
+ "kingma2015": "Kingma D.P., Ba J. Adam: A Method for Stochastic Optimization // Proceedings of the 3rd International Conference on Learning Representations (ICLR 2015). arXiv:1412.6980.",
+ "petsci2026": "[Авторы уточнить] [название уточнить] // Petroleum Science. 2026. Vol. 23, No. 7. doi:10.1016/j.petsci.2026.03010. Сообщённые в работе показатели (RMSE 6.214 м/ч, R² 0.953) получены на другом наборе данных и не сопоставимы с результатами настоящей работы.",
 }

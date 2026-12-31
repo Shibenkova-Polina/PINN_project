@@ -69,8 +69,42 @@ def flush():
         p = doc.add_paragraph(); add_runs(p, " ".join(buf).strip())
         buf = []
 
+table_rows = []
+def flush_table():
+    global table_rows
+    if not table_rows:
+        return
+    rows = [[c.strip() for c in r.strip().strip("|").split("|")] for r in table_rows if not re.match(r"^\|\s*-", r.strip())]
+    ncol = max(len(r) for r in rows)
+    t = doc.add_table(rows=len(rows), cols=ncol)
+    t.style = doc.styles["Table Grid"]
+    for i, r in enumerate(rows):
+        for j in range(ncol):
+            cell = t.cell(i, j)
+            cell.text = ""
+            p = cell.paragraphs[0]
+            p.paragraph_format.first_line_indent = Cm(0)
+            p.paragraph_format.line_spacing = 1.0
+            run = p.add_run(r[j] if j < len(r) else "")
+            run.font.size = Pt(11)
+            run.bold = (i == 0)
+    doc.add_paragraph().paragraph_format.first_line_indent = Cm(0)
+    table_rows = []
+
 for line in lines:
     s = line.rstrip()
+    if s.startswith("|"):
+        flush(); table_rows.append(s); continue
+    if table_rows:
+        flush_table()
+    if s.startswith("Таблица ") or s.startswith("Примечание."):
+        flush()
+        p = doc.add_paragraph(); p.paragraph_format.first_line_indent = Cm(0)
+        p.paragraph_format.line_spacing = 1.0; p.paragraph_format.space_before = Pt(6); p.paragraph_format.space_after = Pt(6)
+        add_runs(p, s)
+        for r in p.runs:
+            r.font.size = Pt(12)
+        continue
     if not s:
         flush(); continue
     if s.startswith("### "):
@@ -90,6 +124,7 @@ for line in lines:
         buf.append(s)
 flush()
 
+flush_table()
 # 3) список литературы в порядке упоминания
 p = doc.add_heading("СПИСОК ЛИТЕРАТУРЫ", level=1)
 p.paragraph_format.page_break_before = True
