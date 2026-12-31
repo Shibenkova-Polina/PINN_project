@@ -95,3 +95,13 @@ python src/train.py --config configs/config.yaml --run-name pinn_gradnorm --resu
 
 Seed задаётся в `configs/config.yaml` (`seed: 42`); для каждого прогона в
 `results/models/<run>/config_used.json` сохраняется точная конфигурация.
+
+## Где что лежит (для проверки диплома)
+
+- **Текст диплома:** `docs/diploma/Диплом_введение_главы_1-4_заключение_черновик.docx` — собранный документ. Исходники глав: `docs/diploma/src/part_*.md`; сборка — `docs/diploma/src/build_docx.py` (ссылки по порядку упоминания), библиография — `docs/diploma/src/bibliography.py`.
+- **Планы и структура:** `docs/diploma_outline_v2.md`, `docs/diploma_plan_v2.md`.
+- **Предрегистрация синтетического эксперимента:** `results/preregistration/v8_synthetic_conditions.md`.
+- **Сводки результатов:** `results/RESULTS_SUMMARY.md`, `results/logs/RESULTS_STATUS.md` (все итерации, в том числе отброшенные).
+- **Сырые таблицы экспериментов:** `results/logs/*_raw.csv` (одна строка на модель, seed и холдаут); `results/logs/v1/` — протокол экстраполяции по более раннему разбиению (не используется в выводах).
+- **Скрипты экспериментов:** `scripts/v2`–`v14` (`compare_models.py`, `physics_boost_study.py`, `v4_blend.py`, … `v14_full_hybrid.py`); проверка фактов текста: `scripts/diploma_checks.py`.
+- **Данные:** `data/raw/` (Volve, F-9 A), `data/processed/volve.csv`. Внешние наборы USROP и MSEEL в репозиторий не включены (лицензии, размер); восстанавливаются скриптами `scripts/prepare_usrop.py` и `scripts/prepare_mseel.py`.
