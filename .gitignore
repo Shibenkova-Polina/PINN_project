@@ -1,3 +1,11 @@
 .venv/
 __pycache__/
 *.py[cod]
+# Внешние данные сторонних авторов (MSEEL и др.): без лицензии, не коммитятся
+data/external/
+
+# Веса моделей и графики отдельных прогонов: большие бинарные артефакты (метаданные и таблицы коммитятся)
+results/models/**/*.pt
+results/models/**/*.joblib
+results/figures/*/
+results/logs/.stage_*.done

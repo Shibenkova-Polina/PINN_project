@@ -1,0 +1,5 @@
+model,mean,std
+by,10.515,0.0
+hybrid,7.765,0.996
+rf,6.111,0.102
+seresnet,20.06,5.512

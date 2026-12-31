@@ -1,0 +1,23 @@
+{
+  "hybrid": {
+    "name": "hyb_hill_b0.5_m0.05",
+    "shape": "hill",
+    "bound": 0.5,
+    "w_mse": 0.05
+  },
+  "seresnet": {
+    "name": "dataonly_h64_b2",
+    "hidden": 64,
+    "blocks": 2
+  },
+  "rf": {
+    "name": "rf_5_1.0",
+    "leaf": 5,
+    "mf": 1.0
+  },
+  "gb": {
+    "name": "gb_0.05_5",
+    "lr": 0.05,
+    "depth": 5
+  }
+}

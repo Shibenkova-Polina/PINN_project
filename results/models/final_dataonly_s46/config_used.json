@@ -1,0 +1,79 @@
+{
+  "seed": 46,
+  "device": "cpu",
+  "paths": {
+    "results_root": "results"
+  },
+  "data": {
+    "processed_file": "data/processed/volve.csv",
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "outlier_sigma": 3.0,
+    "split_mode": "random",
+    "ccs_quantile": 0.1,
+    "use_ratios": true,
+    "use_rolling": true,
+    "rolling_window": 5,
+    "features": [
+      "wob_kN",
+      "rpm",
+      "tob_kNm",
+      "db_m",
+      "wob_per_rpm",
+      "tob_per_wob",
+      "wob_kN_rmean",
+      "rpm_rmean",
+      "tob_kNm_rmean"
+    ]
+  },
+  "model": {
+    "use_physics": false,
+    "use_apg": false,
+    "learnable_physics": true,
+    "a_priori_physics": false,
+    "hidden_dim": 128,
+    "num_blocks": 2,
+    "dropout": 0.1,
+    "se_reduction": 8,
+    "arch": "pinn"
+  },
+  "training": {
+    "epochs": 200,
+    "batch_size": 256,
+    "lr": 0.001,
+    "lr_patience": 20,
+    "early_stopping_patience": 30,
+    "grad_clip": 1.0,
+    "weight_decay": 0.0001
+  },
+  "physics": {
+    "wear_factor": 1.0,
+    "gamma": 0.5,
+    "alpha": 0.8,
+    "eps_rop": 1e-06
+  },
+  "weighting": {
+    "mode": "fixed",
+    "alpha": 0.5,
+    "interval": 10,
+    "gradnorm_lr": 0.025,
+    "init_weights": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "experiments": {
+    "noise_levels": [
+      5,
+      10,
+      15,
+      20
+    ],
+    "train_fractions": [
+      0.5,
+      0.1,
+      0.05
+    ]
+  }
+}

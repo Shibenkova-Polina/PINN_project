@@ -9,6 +9,8 @@ data:
   train_ratio: 0.7
   val_ratio: 0.15
   outlier_sigma: 3.0
+  split_mode: random
+  ccs_quantile: 0.10
   use_ratios: true
   use_rolling: true
   rolling_window: 5
@@ -17,7 +19,6 @@ data:
     - rpm
     - tob_kNm
     - db_m
-    - s_MPa
     - wob_per_rpm
     - tob_per_wob
     - wob_kN_rmean
@@ -27,6 +28,8 @@ data:
 model:
   use_physics: true
   use_apg: true
+  learnable_physics: true
+  a_priori_physics: false
   hidden_dim: 128
   num_blocks: 4
   dropout: 0.1
@@ -47,9 +50,10 @@ physics:
   eps_rop: 1.0e-06
 
 weighting:
-  mode: gradnorm
+  mode: fixed
   alpha: 0.5
   interval: 10
+  gradnorm_lr: 0.025
   init_weights: [0.7, 0.15, 0.15]
 
 experiments:

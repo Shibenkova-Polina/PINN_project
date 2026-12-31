@@ -21,8 +21,8 @@ from torch.utils.data import DataLoader
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import evaluate as ev
-from data_loader import prepare_datasets, subset_train_dataset
-from model import LOSS_ORDER, PINN, GradNormWeighting
+from data_loader import prepare_datasets
+from model import LOSS_ORDER, GradNormWeighting, compute_loss
 from utils import HistoryLogger, get_device, regression_metrics, save_json, set_seed, setup_logger
 
 
@@ -70,11 +70,8 @@ def validate(model, loader, device, lambdas, use_physics) -> dict:
     y_true_all, y_pred_all = [], []
     for batch in loader:
         batch = move_batch(batch, device)
-        comps = model.compute_components(batch)
-        if use_physics:
-            total = sum(lambdas[k] * comps[name] for k, name in enumerate(LOSS_ORDER))
-        else:
-            total = comps["l_data"]
+        comps = compute_loss(model, batch, lambdas, use_physics)
+        total = comps["total"]
         bs = len(batch["y_norm"])
         for key, val in [("total", total), ("l_data", comps["l_data"]),
                          ("l_mse", comps["l_mse"]), ("l_soares", comps["l_soares"])]:
@@ -99,8 +96,10 @@ def train_model(cfg: dict, run_name: str, fraction: float = 1.0,
         cfg = copy.deepcopy(cfg)
         for section, vals in overrides.items():
             cfg.setdefault(section, {}).update(vals)
-    if data is None:
-        data = prepare_datasets(cfg)
+    if data is None or fraction < 1.0:
+        # При fraction < 1 калибровка CCS/Соареса и нормировка выполняются
+        # исключительно по прореженной train-выборке (без утечки).
+        data = prepare_datasets(cfg, train_fraction=fraction)
 
     tcfg, mcfg, wcfg = cfg["training"], cfg["model"], cfg["weighting"]
     use_physics = bool(mcfg.get("use_physics", True))
@@ -110,22 +109,13 @@ def train_model(cfg: dict, run_name: str, fraction: float = 1.0,
 
     train_ds = data["datasets"]["train"]
     train_loader = data["loaders"]["train"]
-    if fraction < 1.0:
-        train_ds, train_loader = subset_train_dataset(
-            data, fraction, batch_size=tcfg["batch_size"], seed=cfg.get("seed", 42))
-        logger.info("Train subset: fraction=%.2f, n=%d", fraction, len(train_ds))
 
-    st = data["stats"]
-    model = PINN(len(data["features"]), st["y_mean"], st["y_std"],
-                 hidden_dim=mcfg["hidden_dim"], num_blocks=mcfg["num_blocks"],
-                 dropout=mcfg.get("dropout", 0.0), se_reduction=mcfg.get("se_reduction", 8),
-                 mse_mean=st["mse_mean"], mse_std=st["mse_std"],
-                 soares_mean=st["soares_mean"], soares_std=st["soares_std"],
-                 use_apg=mcfg.get("use_apg", True)).to(device)
-    optimizer = torch.optim.Adam(model.parameters(), lr=tcfg["lr"])
+    model = ev.make_pinn(cfg, data).to(device)
+    optimizer = torch.optim.Adam(model.parameters(), lr=tcfg["lr"],
+                                 weight_decay=tcfg.get("weight_decay", 0.0))
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
         optimizer, factor=0.5, patience=tcfg.get("lr_patience", 15))
-    weighting = GradNormWeighting(init_weights=wcfg.get("init_weights", [1 / 3] * 3),
+    weighting = GradNormWeighting(init_weights=wcfg.get("init_weights", [0.7, 0.15, 0.15]),
                                   alpha=wcfg.get("alpha", 0.5),
                                   interval=wcfg.get("interval", 10))
     weighting.mode = weighting_mode
@@ -144,6 +134,7 @@ def train_model(cfg: dict, run_name: str, fraction: float = 1.0,
         global_step = state["global_step"]
         logger.info("Resumed from epoch %d (best_val=%.4f)", state["epoch"], best_val)
 
+    st = data["stats"]
     history = HistoryLogger(os.path.join(rdir, "history.csv"), HISTORY_FIELDS)
     save_json(cfg, os.path.join(rdir, "config_used.json"))
     save_json({"features": data["features"],
@@ -169,13 +160,17 @@ def train_model(cfg: dict, run_name: str, fraction: float = 1.0,
             batch = move_batch(batch, device)
             comps = model.compute_components(batch)
             if use_physics and weighting_mode == "gradnorm":
+                # Нормы градиентов считаются для взвешенных компонент до шага
+                weighted = {name: lambdas[k] * comps[name]
+                            for k, name in enumerate(LOSS_ORDER)}
                 global_step += 1
-                weighting.maybe_update(global_step, comps, model)
+                weighting.maybe_update(global_step, weighted, model)
                 lambdas = weighting.lambdas.to(device)
-            if use_physics:
-                total = sum(lambdas[k] * comps[name] for k, name in enumerate(LOSS_ORDER))
-            else:
-                total = comps["l_data"]
+            comps = {**comps}
+            comps["total"] = (sum(lambdas[k] * comps[name]
+                                  for k, name in enumerate(LOSS_ORDER))
+                              if use_physics else comps["l_data"])
+            total = comps["total"]
             optimizer.zero_grad()
             total.backward()
             if tcfg.get("grad_clip", 0) > 0:

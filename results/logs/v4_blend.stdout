@@ -1,0 +1,37 @@
+done extrap 42
+done extrap 43
+done extrap 44
+done extrap 45
+done extrap 46
+done scar10 42
+done scar10 43
+done scar10 44
+done scar02 42
+done scar02 43
+done scar02 44
+done scar005 42
+done scar005 43
+done scar005 44
+   protocol  seed     rf      gb  hgb_mono  hybrid  seresnet  hybrid+rf  w_hybrid_rf  seresnet+rf  w_seresnet_rf  hybrid+hgb_mono  w_hybrid_hgb_mono
+0    extrap    42  6.027   7.185     6.397   9.313    26.047      7.250         0.55        8.530           0.25            9.313               1.00
+1    extrap    43  6.255  10.759     6.397   7.164    25.194      6.293         0.20        6.255           0.00            7.164               1.00
+2    extrap    44  6.011   9.180     6.397   7.513    16.133      6.159         0.35        6.011           0.00            7.513               1.00
+3    extrap    45  6.093   7.150     6.397   8.090    19.463      6.110         0.05        9.298           0.35            8.090               1.00
+4    extrap    46  6.171   8.959     6.397   6.747    13.462      6.171         0.00        6.171           0.00            6.241               0.70
+5    scar10    42  4.601   4.635     4.949   5.770     5.781      4.815         0.40        4.740           0.30            4.933               0.35
+6    scar10    43  5.765   5.814     5.720   5.313     5.843      5.232         0.70        5.595           0.45            5.276               0.55
+7    scar10    44  6.951   6.483     6.484   6.939     7.141      6.792         0.40        6.854           0.35            6.457               0.40
+8    scar02    42  5.915   5.568     6.098   6.100     6.066      5.779         0.60        5.690           0.60            5.761               0.60
+9    scar02    43  6.691   6.641     6.984   6.273     6.760      6.249         0.65        6.597           0.35            6.244               0.75
+10   scar02    44  8.310   8.250     8.469   8.055     7.961      7.938         0.65        7.884           0.75            7.913               0.80
+11  scar005    42  7.640   6.868     7.438   8.527     7.325      7.640         0.00        7.487           0.10            7.228               0.15
+12  scar005    43  8.674   7.834     8.371   8.188     7.971      7.948         0.70        7.791           0.70            7.977               0.70
+13  scar005    44  8.983   9.028     9.429   9.655     8.361      8.808         0.20        8.326           0.85            8.946               0.35
+scar10 hybrid+rf vs rf: -0.159 p= 0.537 | seresnet+rf vs rf: -0.043 p= 0.692 | hybrid+rf vs seresnet+rf: -0.117 p= 0.462
+scar02 hybrid+rf vs rf: -0.316 p= 0.076 | seresnet+rf vs rf: -0.248 p= 0.124 | hybrid+rf vs seresnet+rf: -0.068 p= 0.673
+scar005 hybrid+rf vs rf: -0.3 p= 0.303 | seresnet+rf vs rf: -0.564 p= 0.12 | hybrid+rf vs seresnet+rf: 0.264 p= 0.136
+EXTRAP ensemble-5 hybrid RMSE: 6.789
+EXTRAP ensemble-5 seresnet RMSE: 14.199
+EXTRAP ensemble hybrid+rf: w=0.20 test RMSE=6.122
+EXTRAP ensemble seresnet+rf: w=0.05 test RMSE=6.160
+EXTRAP rf 6.093 hgb_mono 6.397

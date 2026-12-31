@@ -1,0 +1,14 @@
+2026-12-30 16:41:36,786 | INFO    | extrap seed 42 done
+2026-12-30 16:41:43,944 | INFO    | extrap seed 43 done
+2026-12-30 16:41:50,568 | INFO    | extrap seed 44 done
+2026-12-30 16:41:57,036 | INFO    | extrap seed 45 done
+2026-12-30 16:42:03,508 | INFO    | extrap seed 46 done
+2026-12-30 16:42:30,126 | INFO    | scarcity frac 1.00 done
+2026-12-30 16:42:36,332 | INFO    | scarcity frac 0.20 done
+2026-12-30 16:42:39,419 | INFO    | scarcity frac 0.05 done
+2026-12-30 16:43:59,174 | INFO    | transfer MIP-3H-Bottom done
+2026-12-30 16:45:16,320 | INFO    | transfer MIP-5H-Bottom done
+2026-12-30 16:46:44,703 | INFO    | transfer MIP-3H-Top done
+2026-12-30 16:48:10,059 | INFO    | transfer MIP-5H-Top done
+2026-12-30 16:49:29,698 | INFO    | transfer MIP-SW done
+2026-12-30 16:49:29,700 | INFO    | sk stage done

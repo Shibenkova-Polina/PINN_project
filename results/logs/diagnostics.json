@@ -1,0 +1,212 @@
+{
+  "dataset": {
+    "n_train": 2614,
+    "n_val": 564,
+    "n_test": 566,
+    "n_features": 9,
+    "ccs_MPa": 13.759736285791515,
+    "train_fraction": 1.0
+  },
+  "soares_params": {
+    "G": 53.19752222348522,
+    "gamma": 0.3738524912985463,
+    "alpha": 0.14528632248576476,
+    "S_const": 13.759736285791515
+  },
+  "main": {
+    "pinn_naive": {
+      "label": "PINN (фиксированная физика, без APG)",
+      "n_parameters": 152517,
+      "inference_ms_per_1000": 4.44,
+      "residuals": {
+        "bias": 11.40691089630127,
+        "heteroscedasticity_r": 0.4312609491942483,
+        "outlier_3rmse_pct": 0.0
+      },
+      "physics_params": {
+        "rock_strength": 50.0,
+        "wear_factor": 1.0,
+        "gamma": 0.5,
+        "alpha": 0.800000011920929
+      }
+    },
+    "seresnet_dataonly": {
+      "label": "SE-ResNet (data-only)",
+      "n_parameters": 152517,
+      "inference_ms_per_1000": 4.82,
+      "residuals": {
+        "bias": -0.27914702892303467,
+        "heteroscedasticity_r": 0.07018123671207215,
+        "outlier_3rmse_pct": 2.1201413427561837
+      },
+      "physics_params": {
+        "rock_strength": 13.759736061096191,
+        "wear_factor": 1.0,
+        "gamma": 0.3738524913787842,
+        "alpha": 0.14528632164001465
+      }
+    },
+    "pinn_gradnorm": {
+      "label": "PINN + learnable physics + GradNorm",
+      "n_parameters": 152517,
+      "inference_ms_per_1000": 4.29,
+      "residuals": {
+        "bias": 2.947840690612793,
+        "heteroscedasticity_r": 0.4706343125444456,
+        "outlier_3rmse_pct": 1.4134275618374559
+      },
+      "physics_params": {
+        "rock_strength": 13.62389850616455,
+        "wear_factor": 1.133653998374939,
+        "gamma": 0.5095349550247192,
+        "alpha": 0.28095752000808716
+      }
+    },
+    "pinn_apg_gradnorm": {
+      "label": "PINN + APG + GradNorm",
+      "n_parameters": 156757,
+      "inference_ms_per_1000": 4.51,
+      "residuals": {
+        "bias": 0.38187238574028015,
+        "heteroscedasticity_r": 0.0778859013517278,
+        "outlier_3rmse_pct": 1.2367491166077738
+      },
+      "physics_params": {
+        "rock_strength": 13.689855575561523,
+        "wear_factor": 1.0691125392913818,
+        "gamma": 0.44351962208747864,
+        "alpha": 0.21495796740055084
+      },
+      "apg_gate": {
+        "all": {
+          "n": 566,
+          "mean": 1.808250272006262e-05,
+          "q10": 8.232243089878466e-06,
+          "q90": 3.369321348145604e-05
+        },
+        "active_drilling": {
+          "n": 258,
+          "mean": 1.556695679028053e-05
+        },
+        "transitional": {
+          "n": 308,
+          "mean": 2.0189680071780458e-05
+        },
+        "near_zero": {
+          "n": 0,
+          "mean": null
+        }
+      }
+    },
+    "pinn_apg": {
+      "label": "PINN + APG (предлагаемая модель)",
+      "n_parameters": 156757,
+      "inference_ms_per_1000": 4.44,
+      "residuals": {
+        "bias": 4.460875988006592,
+        "heteroscedasticity_r": 0.0896211389123306,
+        "outlier_3rmse_pct": 1.0600706713780919
+      },
+      "physics_params": {
+        "rock_strength": 13.728361129760742,
+        "wear_factor": 1.0313336849212646,
+        "gamma": 0.40522775053977966,
+        "alpha": 0.17661309242248535
+      },
+      "apg_gate": {
+        "all": {
+          "n": 566,
+          "mean": 0.3125331997871399,
+          "q10": 0.267239511013031,
+          "q90": 0.3557872474193573
+        },
+        "active_drilling": {
+          "n": 258,
+          "mean": 0.3001384735107422
+        },
+        "transitional": {
+          "n": 308,
+          "mean": 0.3229157626628876
+        },
+        "near_zero": {
+          "n": 0,
+          "mean": null
+        }
+      },
+      "permutation_importance": {
+        "baseline_RMSE": 8.306096886487467,
+        "features": {
+          "wob_kN": {
+            "delta_RMSE_mean": 1.0270991178849689,
+            "delta_RMSE_std": 0.14148998789160763
+          },
+          "rpm": {
+            "delta_RMSE_mean": 0.8247488826895684,
+            "delta_RMSE_std": 0.1148950766836128
+          },
+          "tob_kNm": {
+            "delta_RMSE_mean": 2.1401883204317094,
+            "delta_RMSE_std": 0.17755346261500837
+          },
+          "db_m": {
+            "delta_RMSE_mean": 0.0,
+            "delta_RMSE_std": 0.0
+          },
+          "wob_per_rpm": {
+            "delta_RMSE_mean": 1.6458671887249667,
+            "delta_RMSE_std": 0.17371493606094005
+          },
+          "tob_per_wob": {
+            "delta_RMSE_mean": 5.236939787823827,
+            "delta_RMSE_std": 0.20998425591409167
+          },
+          "wob_kN_rmean": {
+            "delta_RMSE_mean": 1.743166658553865,
+            "delta_RMSE_std": 0.20013428616266854
+          },
+          "rpm_rmean": {
+            "delta_RMSE_mean": 3.7607344742924247,
+            "delta_RMSE_std": 0.20967279488863258
+          },
+          "tob_kNm_rmean": {
+            "delta_RMSE_mean": 3.3515232186897586,
+            "delta_RMSE_std": 0.2516567678416814
+          }
+        }
+      }
+    },
+    "soares_only": {
+      "label": "soares_only",
+      "residuals": {
+        "bias": 1.3219672717950037,
+        "heteroscedasticity_r": -0.3235375863870793,
+        "outlier_3rmse_pct": 0.17667844522968199
+      }
+    },
+    "ridge": {
+      "label": "ridge",
+      "residuals": {
+        "bias": 0.30015968952551936,
+        "heteroscedasticity_r": -0.20436820344397644,
+        "outlier_3rmse_pct": 0.7067137809187279
+      }
+    },
+    "random_forest": {
+      "label": "random_forest",
+      "residuals": {
+        "bias": -0.026188351008029055,
+        "heteroscedasticity_r": 0.11265291880064138,
+        "outlier_3rmse_pct": 1.4134275618374559
+      }
+    },
+    "grad_boosting": {
+      "label": "grad_boosting",
+      "residuals": {
+        "bias": 0.029902156621913187,
+        "heteroscedasticity_r": 0.08378392191763785,
+        "outlier_3rmse_pct": 1.2367491166077738
+      }
+    }
+  },
+  "inference": {}
+}

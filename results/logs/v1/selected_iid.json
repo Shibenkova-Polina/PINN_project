@@ -1,0 +1,25 @@
+{
+  "hybrid_pinn": {
+    "family": "hybrid_pinn",
+    "hidden": 64,
+    "blocks": 4,
+    "w_mse": 0.0,
+    "w_prior": 0.0
+  },
+  "seresnet_dataonly": {
+    "family": "seresnet_dataonly",
+    "hidden": 128,
+    "blocks": 2,
+    "wd": 0.0001
+  },
+  "rf": {
+    "family": "rf",
+    "leaf": 1,
+    "mf": 1.0
+  },
+  "gb": {
+    "family": "gb",
+    "lr": 0.05,
+    "depth": 5
+  }
+}

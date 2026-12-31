@@ -36,7 +36,7 @@ def _fit_one(name, model, data, out_dir):
     model.fit(tr["x_raw"], tr["y_true"])
     db = float(frames["test"]["db_m"].mean())
     metrics = full_metrics(te, np.asarray(model.predict(te["x_raw"])).ravel(),
-                           data["soares_params"], db)
+                           data["soares_params"], db, ccs=data["stats"]["ccs"])
     joblib.dump(model, os.path.join(out_dir, f"{name}.joblib"))
     return metrics, model
 
@@ -46,11 +46,12 @@ def soares_baseline(data, out_dir):
     frames = data["frames"]
     te = arrays_from_frame(frames["test"], data["features"])
     db = float(frames["test"]["db_m"].mean())
+    ccs = data["stats"]["ccs"]
     y_pred = physics.soares_rop_numpy(te["wob"], te["rpm"], bit_diameter=db,
-                                      rock_strength=te["s"],
+                                      rock_strength=ccs,
                                       params=data["soares_params"])
-    metrics = full_metrics(te, y_pred, data["soares_params"], db)
-    adapter = SoaresAdapter(data["soares_params"], db)
+    metrics = full_metrics(te, y_pred, data["soares_params"], db, ccs=ccs)
+    adapter = SoaresAdapter(data["soares_params"], db, ccs=ccs)
     joblib.dump({"params": data["soares_params"], "db": db},
                 os.path.join(out_dir, "soares.joblib"))
     return metrics, adapter
@@ -96,7 +97,8 @@ def load_baselines(cfg: dict, data: dict) -> dict:
     out_dir = os.path.join(cfg["paths"]["results_root"], "models", "baselines")
     adapters = {}
     soares_art = joblib.load(os.path.join(out_dir, "soares.joblib"))
-    adapters["soares_only"] = SoaresAdapter(soares_art["params"], soares_art["db"])
+    adapters["soares_only"] = SoaresAdapter(soares_art["params"], soares_art["db"],
+                                            ccs=data["stats"]["ccs"])
     for name in ["ridge", "random_forest", "grad_boosting"]:
         model = joblib.load(os.path.join(out_dir, f"{name}.joblib"))
         adapters[name] = SklearnAdapter(model, data["features"])

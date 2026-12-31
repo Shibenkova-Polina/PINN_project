@@ -1,0 +1,23 @@
+{
+ "lgb_plain": {
+  "use_law": false,
+  "linear": false,
+  "leaves": 15,
+  "l2": 1.0,
+  "mono": true
+ },
+ "lgb_linear": {
+  "use_law": false,
+  "linear": true,
+  "leaves": 31,
+  "l2": 0.0,
+  "mono": true
+ },
+ "lgb_best_val": {
+  "use_law": false,
+  "linear": false,
+  "leaves": 15,
+  "l2": 1.0,
+  "mono": true
+ }
+}
