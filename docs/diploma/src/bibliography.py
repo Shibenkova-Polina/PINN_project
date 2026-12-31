@@ -1,0 +1,22 @@
+"""Библиография главы: ключ -> полная запись. Порядок списка = порядок первого упоминания в тексте."""
+BIB = {
+ "teale1965": "Teale R. The concept of specific energy in rock drilling // International Journal of Rock Mechanics and Mining Sciences. 1965. Vol. 2, No. 1. P. 57–73. doi:10.1016/0148-9062(65)90022-7.",
+ "bourgoyne1974": "Bourgoyne A.T., Young F.S. A multiple regression approach to optimal drilling and abnormal pressure detection // SPE Journal. 1974. Vol. 14, No. 4. P. 371–384. SPE-4238-PA.",
+ "soares2019": "Soares C., Gray K. [название статьи уточнить по DOI] // Journal of Petroleum Science and Engineering. 2019. Vol. 172. P. 934–959.",
+ "soares2021": "Soares C., Gray K. [название уточнить по SPE-204231-PA] // SPE Drilling & Completion. 2021. Vol. 36, No. 2. P. 320–337. SPE-204231-PA.",
+ "raissi2019": "Raissi M., Perdikaris P., Karniadakis G.E. Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations // Journal of Computational Physics. 2019. Vol. 378. P. 686–707. doi:10.1016/j.jcp.2018.10.045.",
+ "volve": "Equinor ASA. Volve field data set [Электронный ресурс]. Лицензия: Equinor Open Data Licence. [точный URL страницы набора уточнить]",
+ "mseel_edx": "Marcellus Shale Energy and Environment Laboratory (MSEEL) dataset [Электронный ресурс]. National Energy Technology Laboratory, EDX. URL: https://edx.netl.doe.gov/dataset/mseel (дата обращения: 30.12.2026). Условия: «No License Restrictions».",
+ "mseel_report": "Marcellus Shale Energy and Environment Laboratory (MSEEL): отчёт. U.S. Department of Energy. doi:10.2172/1836651. [год и название уточнить по DOI]",
+ "tunkiel2020": "Tunkiel A.T., Sui D., Wiktorski T. [название уточнить по DOI] // Journal of Petroleum Science and Engineering. 2020. Vol. 196. Art. 108069. doi:10.1016/j.petrol.2020.108069. Набор данных USROP: https://github.com/AndrzejTunkiel/USROP (CC BY-NC-SA 4.0).",
+ "rop_ml_volve": "H2002mu. rop_ml_volve [Электронный ресурс]. GitHub. URL: https://github.com/H2002mu/rop_ml_volve (дата обращения: 30.12.2026). Аудит USROP: дубликат F-7/F-9, результаты без утечки.",
+ "breiman2001": "Breiman L. Random Forests // Machine Learning. 2001. Vol. 45, No. 1. P. 5–32.",
+ "lightgbm": "Ke G., Meng Q., Finley T. et al. LightGBM: A highly efficient gradient boosting decision tree // Advances in Neural Information Processing Systems 30 (NeurIPS 2017). P. 3146–3154.",
+ "sklearn": "Pedregosa F., Varoquaux G., Gramfort A. et al. Scikit-learn: Machine Learning in Python // Journal of Machine Learning Research. 2011. Vol. 12. P. 2825–2830.",
+ "hu2018": "Hu J., Shen L., Sun G. Squeeze-and-Excitation Networks // Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). 2018. P. 7132–7141. doi:10.1109/CVPR.2018.00745.",
+ "pytorch": "Paszke A., Gross S., Massa F. et al. PyTorch: An Imperative Style, High-Performance Deep Learning Library // Advances in Neural Information Processing Systems 32 (NeurIPS 2019). P. 8024–8035.",
+ "gradnorm2018": "Chen Z., Badrinarayanan V., Lee C.-Y., Rabinovich A. GradNorm: Gradient Normalization for Adaptive Loss Balancing in Deep Multitask Networks // Proceedings of the 35th International Conference on Machine Learning (ICML 2018). PMLR 80. P. 794–803.",
+ "efron1993": "Efron B., Tibshirani R.J. An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.",
+ "holm1979": "Holm S. A simple sequentially rejective multiple test procedure // Scandinavian Journal of Statistics. 1979. Vol. 6, No. 2. P. 65–70.",
+ "vovk2005": "Vovk V., Gammerman A., Shafer G. Algorithmic Learning in a Random World. New York: Springer, 2005.",
+}
