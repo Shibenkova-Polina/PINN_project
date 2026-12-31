@@ -13,7 +13,7 @@ from sklearn.ensemble import RandomForestRegressor
 torch.set_num_threads(2)
 DB = 0.2159
 LOG = os.path.join(ROOT, "results", "logs")
-HILL = dict(c=2.269, g=0.382, a=0.925, lw=2.192)   # параметры, подогнанные на Volve (v6)
+HILL = dict(c=2.269, g=0.382, a=0.925, lw=2.192)   # параметры генератора; происхождение (подгонка на Volve) не подтверждено логами v6
 WOB_LO, WOB_HI, RPM_LO, RPM_HI = 40.0, 200.0, 60.0, 180.0
 Q50, Q85 = 120.0, 170.0
 

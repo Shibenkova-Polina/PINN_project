@@ -134,7 +134,7 @@ for i, k in enumerate(order, 1):
     q.paragraph_format.space_after = Pt(6)
     q.add_run(f"{i}. {BIB[k]}").font.size = Pt(12)
 
-out = os.path.join(HERE, "..", "Диплом_главы_введение_1_2_черновик.docx")
+out = os.path.join(HERE, "..", "Диплом_введение_главы_1-4_заключение_черновик.docx")
 doc.save(out)
 words = len(re.findall(r"\w+", src))
 print("saved", os.path.normpath(out), "| слов в тексте:", words, "| источников:", len(order))
