@@ -1,0 +1,12 @@
+{
+ "selected_monotone_physics": {
+  "law": true,
+  "mono": "wob",
+  "leaves": 15
+ },
+ "lgb_unconstrained": {
+  "law": false,
+  "mono": "none",
+  "leaves": 15
+ }
+}
