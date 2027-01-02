@@ -7,7 +7,7 @@ BIB = {
  "raissi2019": "Raissi M., Perdikaris P., Karniadakis G.E. Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations // Journal of Computational Physics. 2019. Vol. 378. P. 686–707. doi:10.1016/j.jcp.2018.10.045.",
  "volve": "Equinor ASA. Volve field data set [Электронный ресурс]. Лицензия: Equinor Open Data Licence. [точный URL страницы набора уточнить]",
  "mseel_edx": "Marcellus Shale Energy and Environment Laboratory (MSEEL) dataset [Электронный ресурс]. National Energy Technology Laboratory, EDX. URL: https://edx.netl.doe.gov/dataset/mseel (дата обращения: 30.12.2026). Условия: «No License Restrictions».",
- "mseel_report": "Marcellus Shale Energy and Environment Laboratory (MSEEL): отчёт. U.S. Department of Energy. doi:10.2172/1836651. [год и название уточнить по DOI]",
+ "mseel_report": "Marcellus Shale Energy and Environment Laboratory (MSEEL) (Final Report): Technical Report. West Virginia University; U.S. Department of Energy. Morgantown, WV, 31 December 2021. DOE-WVU-MSEEL1, OSTI ID 1836651. doi:10.2172/1836651.",
  "tunkiel2020": "Tunkiel A.T., Sui D., Wiktorski T. [название уточнить по DOI] // Journal of Petroleum Science and Engineering. 2020. Vol. 196. Art. 108069. doi:10.1016/j.petrol.2020.108069. Набор данных USROP: https://github.com/AndrzejTunkiel/USROP (CC BY-NC-SA 4.0).",
  "rop_ml_volve": "H2002mu. rop_ml_volve [Электронный ресурс]. GitHub. URL: https://github.com/H2002mu/rop_ml_volve (дата обращения: 30.12.2026). Аудит USROP: дубликат F-7/F-9, результаты без утечки.",
  "breiman2001": "Breiman L. Random Forests // Machine Learning. 2001. Vol. 45, No. 1. P. 5–32.",

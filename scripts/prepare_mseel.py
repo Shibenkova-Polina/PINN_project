@@ -1,5 +1,6 @@
-"""Подготовка открытых данных MSEEL (Montana State / MSEEL open data, через репозиторий
-Otto-Destiny/rop_prediction_with_machine_learning/datasets).
+"""Подготовка данных MSEEL из копии в репозитории Otto-Destiny/rop_prediction_with_machine_learning
+(каталог datasets/). Исходный набор опубликован в EDX (https://edx.netl.doe.gov/dataset/mseel);
+лицензия копии не указана, поэтому сырые файлы в репозиторий проекта не включаются.
 
 Пять секций трёх скважин: MIP-3H (Bottom, Top), MIP-5H (Bottom, Top), MIP-SW.
 Единицы в исходных файлах различаются между секциями, поэтому используются явные правила:
