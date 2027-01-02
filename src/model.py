@@ -287,7 +287,7 @@ class HybridPINN(nn.Module):
                  corr_bound: float = 0.0, wh_init: float = 10.0,
                  rock_field: bool = False, depth_mean: float = 0.0, depth_std: float = 1.0):
         super().__init__()
-        assert shape in ("powerlaw", "hill")
+        assert shape in ("powerlaw", "hill", "exp", "quad")
         self.shape = shape
         # поле прочности породы: CCS(глубина) — нейронное поле, не зависящее от WOB и RPM
         self.rock_field = bool(rock_field)
@@ -322,6 +322,15 @@ class HybridPINN(nn.Module):
         self.hill_a = nn.Parameter(torch.tensor(1.0), requires_grad=learnable_physics)
         self.log_wh = nn.Parameter(torch.tensor(float(math.log(wh_init))),
                                    requires_grad=learnable_physics)
+        # v18: дополнительные формы создают свои параметры только при выборе формы,
+        # чтобы чекпоинты форм powerlaw и hill загружались без изменений
+        if shape == "exp":
+            # насыщение по экспоненте: ROP ~ RPM^gamma * (1 - exp(-W/Wc))
+            self.log_wc = nn.Parameter(torch.tensor(float(math.log(wh_init))),
+                                       requires_grad=learnable_physics)
+        if shape == "quad":
+            # вогнутая квадратичная по log(W/Db): ROP ~ RPM^gamma * exp(b*x - q*x^2), q = softplus(quad_raw)
+            self.quad_raw = nn.Parameter(torch.tensor(-2.5), requires_grad=learnable_physics)
 
     def _raw(self, x: torch.Tensor) -> dict:
         def col(name):
@@ -340,11 +349,20 @@ class HybridPINN(nn.Module):
             # ROP = G * RPM^gamma * (WOB/Db)^alpha / CCS  (Соарес–Грей)
             return (self.c0 + self.gamma * torch.log(raw["rpm"])
                     + self.alpha * torch.log(raw["wob"] / raw["db"]) - self.log_ccs)
-        # ROP = G * RPM^gamma * WOB^a / (WOB^a + Wh^a): насыщение при высоком WOB
-        a = self.hill_a
-        logw = torch.log(raw["wob"])
-        base = (self.c0 + self.gamma * torch.log(raw["rpm"])
-                + a * logw - torch.logaddexp(a * logw, a * self.log_wh))
+        if self.shape == "exp":
+            wc = torch.exp(self.log_wc)
+            base = (self.c0 + self.gamma * torch.log(raw["rpm"])
+                    + torch.log(torch.clamp(-torch.expm1(-raw["wob"] / wc), min=1e-6)))
+        elif self.shape == "quad":
+            x = torch.log(raw["wob"] / raw["db"])
+            q = torch.nn.functional.softplus(self.quad_raw)
+            base = self.c0 + self.gamma * torch.log(raw["rpm"]) + self.alpha * x - q * x * x
+        else:
+            # ROP = G * RPM^gamma * WOB^a / (WOB^a + Wh^a): насыщение при высоком WOB
+            a = self.hill_a
+            logw = torch.log(raw["wob"])
+            base = (self.c0 + self.gamma * torch.log(raw["rpm"])
+                    + a * logw - torch.logaddexp(a * logw, a * self.log_wh))
         if self.rock_field:
             z = ((raw["depth"] - self.depth_mean) / self.depth_std).unsqueeze(-1)
             return base - (self.log_ccs + self.rock_net(z).squeeze(-1))
